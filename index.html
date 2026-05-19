@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diya Tantia — Youngun</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Sentient:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=sentient@400,500,700,400i&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink-light: #FFE4F0;
+  --pink-mid: #F9A8D4;
+  --pink-strong: #EC4899;
+  --pink-deep: #BE185D;
+  --white: #FFFFFF;
+  --black: #0A0A0A;
+  --black2: #1A1A1A;
+  --muted: #6B6B6B;
+  --card-border: rgba(236,72,153,0.18);
+  --grad-1: linear-gradient(135deg, #FFE4F0 0%, #FCCDE8 50%, #F9A8D4 100%);
+  --grad-2: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);
+  --grad-hero: linear-gradient(160deg, #FFF0F7 0%, #FFD6EB 40%, #F9A8D4 100%);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #FFF5F9;
+  color: var(--black);
+  font-family: 'DM Sans', 'Sentient', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+/* TYPOGRAPHY */
+.display {
+  font-family: 'Clash Display', 'Georgia', serif;
+  font-weight: 700;
+}
+
+.mono {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* CARDS */
+.card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 16px;
+}
+
+.card-pink {
+  background: var(--grad-1);
+  border: none;
+}
+
+.card-dark {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+}
+
+/* HERO CARD */
+.hero-card {
+  background: var(--grad-hero);
+  border-radius: 20px;
+  padding: 48px 44px 40px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.for-tag {
+  display: inline-block;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.hero-name {
+  font-family: 'Clash Display', 'Georgia', serif;
+  font-weight: 700;
+  font-size: clamp(52px, 9vw, 88px);
+  line-height: 0.92;
+  letter-spacing: -2px;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+.hero-name .pink { color: var(--pink-deep); }
+
+.hero-intro {
+  font-size: 16px;
+  color: var(--black2);
+  max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.hero-intro em {
+  font-style: italic;
+  color: var(--pink-deep);
+  font-weight: 500;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ctag {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(190,24,93,0.2);
+  border-radius: 100px;
+  padding: 5px 14px;
+  color: var(--black2);
+  text-decoration: none;
+}
+
+/* STAT ROW */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Clash Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 36px;
+  color: var(--pink-deep);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* SECTION LABEL */
+.sec-label {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--pink-deep);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sec-heading {
+  font-family: 'Clash Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+/* SPEC CARD */
+.spec-hero {
+  background: var(--black);
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.spec-hero::after {
+  content: 'ZYRO';
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-family: 'Clash Display', Georgia, serif;
+  font-size: 120px;
+  font-weight: 700;
+  color: rgba(249,168,212,0.05);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.spec-flag {
+  display: inline-block;
+  background: var(--pink-strong);
+  color: var(--white);
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.spec-brand {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.spec-title {
+  font-family: 'Clash Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 44px;
+  color: var(--pink-mid);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.spec-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.85;
+  margin-bottom: 22px;
+  max-width: 600px;
+}
+
+.spec-body strong { color: var(--white); font-weight: 600; }
+
+.spec-quote-box {
+  background: rgba(249,168,212,0.1);
+  border-left: 3px solid var(--pink-strong);
+  padding: 16px 20px;
+  border-radius: 0 10px 10px 0;
+  margin-bottom: 20px;
+}
+
+.spec-quote-label {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--pink-mid);
+  margin-bottom: 8px;
+}
+
+.spec-quote-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  border: 1px solid rgba(249,168,212,0.25);
+  color: rgba(255,255,255,0.4);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+/* WORK GRID */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.wcard {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.wcard-format {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.wcard-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.wcard-hook {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--pink-deep);
+  border-left: 2px solid var(--pink-mid);
+  padding-left: 12px;
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.wcard-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.wcard-dark {
+  background: var(--black2);
+}
+.wcard-dark .wcard-format { color: rgba(255,255,255,0.3); }
+.wcard-dark .wcard-title { color: var(--white); }
+.wcard-dark .wcard-hook { color: var(--pink-mid); border-left-color: var(--pink-strong); }
+.wcard-dark .wcard-note { color: rgba(255,255,255,0.5); }
+
+.wcard-pink {
+  background: var(--grad-2);
+}
+.wcard-pink .wcard-hook { color: var(--pink-deep); }
+
+/* TWO COL */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* EXP CARD */
+.exp-card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 12px;
+}
+
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.exp-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--black);
+}
+
+.exp-date {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.exp-org {
+  font-size: 13px;
+  color: var(--pink-deep);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.exp-list {
+  list-style: none;
+  padding: 0;
+}
+.exp-list li {
+  font-size: 13.5px;
+  color: #3A3530;
+  line-height: 1.75;
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 7px;
+}
+.exp-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--pink-strong);
+  font-size: 11px;
+  top: 2px;
+}
+.exp-list li strong { font-weight: 600; color: var(--black); }
+
+/* SKILLS */
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 13px;
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  color: var(--black2);
+}
+
+.chip-filled {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.chip-pink {
+  background: var(--grad-2);
+  border-color: var(--pink-mid);
+  color: var(--pink-deep);
+  font-weight: 500;
+}
+
+/* PSYCH STRIP */
+.psych-strip {
+  background: var(--grad-1);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+}
+
+.psych-intro {
+  font-size: 15px;
+  color: var(--black2);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+.psych-intro strong { font-weight: 600; color: var(--black); }
+
+.psych-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.psych-point {
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.pp-label {
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--pink-deep);
+  margin-bottom: 5px;
+}
+
+.pp-text {
+  font-size: 12.5px;
+  color: var(--black2);
+  line-height: 1.65;
+}
+
+/* EDU + AWARDS */
+.small-card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+
+.edu-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #F3E8F0;
+}
+.edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.edu-degree { font-weight: 600; font-size: 14px; color: var(--black); }
+.edu-detail { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+.award-list { list-style: none; padding: 0; }
+.award-list li {
+  font-size: 13px;
+  color: var(--black2);
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.award-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--pink-strong);
+  font-size: 8px;
+  top: 4px;
+}
+
+/* REMOTE CARD */
+.remote-card {
+  background: var(--black);
+  border-radius: 14px;
+  padding: 20px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.remote-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+.remote-text strong { color: var(--white); }
+
+.remote-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.on { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 640px) {
+  .work-grid, .two-col, .psych-points { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .hero-name { font-size: 52px; }
+  .spec-title { font-size: 32px; }
+  body { padding: 16px 14px 40px; }
+  .hero-card, .card, .spec-hero { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- REMOTE STATUS -->
+<div class="remote-card reveal">
+  <div class="remote-text"><strong>Available for remote work</strong> — fully set up, fast turnarounds, async-friendly</div>
+  <div class="remote-dot"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero-card reveal">
+  <div class="for-tag">CREATIVE POWERHOUSE · YOUNGUN</div>
+  <div class="hero-name">DIYA<br><span class="pink">TANTIA</span></div>
+  <p class="hero-intro">
+    Psychology major. What I actually do is <em>read people and understand what moves them</em> — then use that to make content that works. Not content that looks good in a deck. Content that lands.
+  </p>
+  <div class="contact-row">
+    <a class="ctag" href="mailto:diyatantia@gmail.com">diyatantia@gmail.com</a>
+    <span class="ctag">6382649880</span>
+    <a class="ctag" href="https://linkedin.com/in/diyatantia" target="_blank">linkedin.com/in/diyatantia</a>
+    <span class="ctag">Coimbatore</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stat-row reveal">
+  <div class="stat-card">
+    <div class="stat-num">₹25K+</div>
+    <div class="stat-desc">raised through campaign copy and outreach messaging</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">30%</div>
+    <div class="stat-desc">participation lift from audience-first content</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">10%</div>
+    <div class="stat-desc">engagement growth by rethinking tone</div>
+  </div>
+</div>
+
+<!-- SPEC WORK -->
+<div class="sec-label reveal">01 · Spec Work</div>
+<div class="sec-heading reveal">Campaign Concepts</div>
+
+<div class="spec-hero reveal">
+  <div class="spec-flag">SPEC WORK · ZYRO INDIA</div>
+  <div class="spec-brand">ZYRO × KARAN AUJLA · SOCIAL ACTIVATION</div>
+  <div class="spec-title">NECESSARY<br>CHECK</div>
+  <div class="spec-body">
+    Zyro's launch campaign — <em>Nothing Unnecessary</em> — set the philosophy. This is the meme layer that makes it spread.<br><br>
+    The idea: turn the tagline into a participatory callout format. Creators call out unnecessary things in their life, land on Zyro as the obvious contrast. <strong>One simple format that scales without a budget</strong> — as a reel, a tweet, a brand collab. The kind of thing Swiggy Instamart can jump on ("Unnecessary: leaving the house") without it feeling forced.
+  </div>
+  <div class="spec-quote-box">
+    <div class="spec-quote-label">SAMPLE REEL CAPTION</div>
+    <div class="spec-quote-text">"Unnecessary: 3am texts to your ex. Unnecessary: explaining your vibe. Unnecessary: 40g sugar in your 'clean' drink. Bro. Zyro hai. Zero sugar, zero calories — bas itna kaafi hai. Nothing unnecessary. Drink up. 🤍"</div>
+  </div>
+  <div class="tag-row">
+    <span class="tag">MOMENT MARKETING</span>
+    <span class="tag">UGC FORMAT</span>
+    <span class="tag">COLLAB MECHANIC</span>
+    <span class="tag">DESI INTERNET VOICE</span>
+    <span class="tag">PLATFORM-NATIVE</span>
+  </div>
+</div>
+
+<!-- OTHER WORK SAMPLES -->
+<div class="work-grid reveal">
+  <div class="wcard wcard-dark">
+    <div class="wcard-format">INFLUENCER SCRIPT · 30 SEC · DEODORANT</div>
+    <div class="wcard-title">The ad that knows it's an ad.</div>
+    <div class="wcard-hook">"Hey guys. No, not skincare, not coffee. This is… a deodorant ad. Stay with me."</div>
+    <div class="wcard-note">Fourth-wall-breaking, self-aware format. References "that horse ad." Cuts off mid-name-drop with "Copyright!" off-screen. Funny before it's a product.</div>
+  </div>
+
+  <div class="wcard">
+    <div class="wcard-format">PLATFORM CAMPAIGN · BEREAL · COLGATE</div>
+    <div class="wcard-title">BeBright. BeReal. — selling toothpaste where ads can't go.</div>
+    <div class="wcard-hook">"Not a filter. Just Colgate."</div>
+    <div class="wcard-note">BeReal's unpolished format as a confidence statement. Front cam: real smile. Back cam: morning chaos. Extended into a cause mechanic — user posts unlock dental care for senior homes.</div>
+  </div>
+
+  <div class="wcard wcard-pink" style="grid-column: 1 / -1;">
+    <div class="wcard-format">REEL SCRIPT · 20 SEC · FRIENDS REUNION</div>
+    <div class="wcard-title">Joey's Pizza — "The only thing worth sharing."</div>
+    <div class="wcard-hook">"Joey. Doesn't. Share. Food." [cheese pull.] "…Okay fine. ONE bite."</div>
+    <div class="wcard-note">Character subversion as punchline. Used the Friends reunion for nostalgia-driven virality. Suggested Thanksgiving activation for maximum cultural timing. The joke is the strategy.</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="sec-label reveal">02 · Experience</div>
+<div class="sec-heading reveal">What I've Done</div>
+
+<div class="exp-card reveal">
+  <div class="exp-header">
+    <div class="exp-title">Campaigns Fellow</div>
+    <div class="exp-date">2020 – 2022</div>
+  </div>
+  <div class="exp-org">Make a Difference — Coimbatore</div>
+  <ul class="exp-list">
+    <li>Wrote campaign copy and outreach messaging that contributed to raising <strong>₹25,000+</strong></li>
+    <li>Grew audience engagement by <strong>10%</strong> — less announcement, more conversation</li>
+    <li>Ran digital comms and coordinated virtual events end to end</li>
+  </ul>
+</div>
+
+<div class="exp-card reveal">
+  <div class="exp-header">
+    <div class="exp-title">Researcher & Documentary Scriptwriter</div>
+    <div class="exp-date">2024 – 2025</div>
+  </div>
+  <div class="exp-org">Discover India Programme — FLAME University</div>
+  <ul class="exp-list">
+    <li>Led scripting and narrative arc for a short documentary on Andal's cultural legacy</li>
+    <li>Translated dense academic research into something actually watchable — same skill as making a brief feel human</li>
+  </ul>
+</div>
+
+<div class="exp-card reveal">
+  <div class="exp-header">
+    <div class="exp-title">Director</div>
+    <div class="exp-date">2024 – 2025</div>
+  </div>
+  <div class="exp-org">FLAME Fashion Club</div>
+  <ul class="exp-list">
+    <li>Wrote all public-facing communication — event promos, social captions, campaign copy</li>
+    <li>Increased participation by <strong>30%</strong> through sharper hooks and audience-first messaging</li>
+  </ul>
+</div>
+
+<!-- PSYCHOLOGY BIT -->
+<div class="psych-strip reveal">
+  <div class="sec-label" style="color: var(--pink-deep);">03 · The Psychology Bit</div>
+  <p class="psych-intro">
+    My degree isn't decoration. I actually use it. <strong>Understanding why people engage — not just that they do</strong> — changes how you write.
+  </p>
+  <div class="psych-points">
+    <div class="psych-point">
+      <div class="pp-label">SAVE VS SHARE VS COMMENT</div>
+      <div class="pp-text">Each signals something different. Writing for saves is a different skill than writing for shares.</div>
+    </div>
+    <div class="psych-point">
+      <div class="pp-label">FRAMING & PERSUASION</div>
+      <div class="pp-text">Positive social proof vs. negative reinforcement — not instinct, actual persuasion psychology.</div>
+    </div>
+    <div class="psych-point">
+      <div class="pp-label">TIMING IS A CONTENT DECISION</div>
+      <div class="pp-text">Knowing when a trend peaks vs. when it's cringe is the difference between landing and missing by a day.</div>
+    </div>
+    <div class="psych-point">
+      <div class="pp-label">CONSUMER BEHAVIOUR</div>
+      <div class="pp-text">Coursework in audience insight, persuasion, and what actually drives people to act — not just scroll past.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="two-col reveal">
+
+  <!-- LEFT: SKILLS + EDU -->
+  <div>
+    <div class="small-card" style="margin-bottom: 12px;">
+      <div class="sec-label" style="margin-bottom: 14px;">Skills</div>
+      <div class="skill-chips" style="margin-bottom: 12px;">
+        <span class="chip chip-filled">Campaign Ideation</span>
+        <span class="chip chip-filled">Social Copy</span>
+        <span class="chip chip-filled">Reel Scripting</span>
+        <span class="chip chip-filled">Brand Voice</span>
+        <span class="chip chip-filled">Audience Insight</span>
+        <span class="chip chip-filled">Trend Reading</span>
+        <span class="chip">Instagram</span>
+        <span class="chip">Twitter/X</span>
+        <span class="chip">Reels</span>
+        <span class="chip">AI Prompting</span>
+        <span class="chip">Canva</span>
+      </div>
+    </div>
+
+    <div class="small-card">
+      <div class="sec-label" style="margin-bottom: 14px;">Education</div>
+      <div class="edu-item">
+        <div class="edu-degree">B.A. Psychology · Minor in Advertising & Branding</div>
+        <div class="edu-detail">FLAME University · 2023 – 2026 · CGPA 7.41</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Higher Secondary</div>
+        <div class="edu-detail">Yuvabharathi Public School · Class of 2022</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: WINS -->
+  <div class="small-card">
+    <div class="sec-label" style="margin-bottom: 14px;">Wins</div>
+    <ul class="award-list">
+      <li>Communication Skills Level 6 — Trinity College London</li>
+      <li>High Commendation — SIMUN 2018</li>
+      <li>1st Place — AATMA Event, Tattva Psychology Fest</li>
+      <li>Selected to write paper on Mental Health of Queer Youth in the Indian Cultural Context</li>
+      <li>Relevant coursework: Consumer Behaviour, Social Psychology (Persuasion & Influence), Advertising Strategy, Personality Psychology</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('on'), i * 55);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+reveals.forEach(r => obs.observe(r));
+</script>
+
+</body>
+</html>
